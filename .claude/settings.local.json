@@ -1,0 +1,10 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(ls \"d:\\\\Folder\\\\HyperFrames\")",
+      "Read(//d/Folder/HyperFrames/**)",
+      "Bash(npx hyperframes *)",
+      "Bash(ffmpeg -version)"
+    ]
+  }
+}
