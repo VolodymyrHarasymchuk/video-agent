@@ -273,14 +273,21 @@ You can resize by changing width/height; the icon scales proportionally.
                google-sheets
   Generic    : phone  calendar  document  chart  check  bot
 
-ICON USAGE RULES
-- ONLY add an icon if the brand or service it represents is EXPLICITLY named
-  in the scene's quote, title, subtitle, or label. If the word "Telegram",
-  "Email", "n8n", etc. does not appear in the scene text, do NOT include
-  that icon. Icons that have no textual anchor look random and off-brand.
-  Bad example: adding Telegram + Email icons to a CTA scene that just says
-  "Book a call" — neither brand is mentioned. Good example: the scene quote
-  says "…кидають у пошту або Telegram" → add icon-email + icon-telegram.
+ICON USAGE RULES — READ TWICE, THIS IS STRICTLY ENFORCED
+- An icon may ONLY appear in a scene if the brand/service name is written, as
+  a literal word, somewhere in THAT SAME SCENE's quote, title, subtitle, label,
+  or accent. No exceptions.
+- BEFORE you place any `<use href="#icon-X"/>`, find the word "X" in that
+  scene's text. If you cannot point to the exact word, DELETE the icon.
+- This applies especially to the CTA / closing scene. CTAs naturally tempt you
+  to add Email/Telegram/Phone "contact" icons. DON'T — unless the script's CTA
+  text literally lists those channels. A bare website URL or "book a call" does
+  NOT license any platform icons.
+  WRONG: CTA says "discovery.anix.agency" → you add Email+Telegram+Phone icons.
+         (None of those words appear. All three icons are forbidden here.)
+  RIGHT: scene says "…звіти у пошту або Telegram" → icon-email + icon-telegram OK.
+- When in doubt, use NO icon. A scene with clean typography always beats a
+  scene with decorative-but-irrelevant brand logos.
 - ALWAYS use pre-built icons for any brand/app. NEVER draw a brand icon
   from scratch (rounded-rect + checkmark is NOT a Telegram icon).
 - For a labeled destination (e.g. "Email" below an icon), stack vertically:

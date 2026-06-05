@@ -53,6 +53,33 @@ def _strip_md_fences(html) -> str:
     return m.group(1).strip() if m else html
 
 
+# A <path ...> tag that is clearly a line/arrow (has marker-end OR
+# stroke-dasharray) but is missing any `fill=` attribute. Such a path defaults
+# to fill:black and, if it bends, paints a solid black blob. We force fill=none.
+_LINE_PATH_RX = re.compile(r"<path\b(?![^>]*\bfill=)[^>]*>", re.IGNORECASE)
+
+
+def _force_line_paths_fill_none(html: str) -> str:
+    """Inject fill="none" into stroked line/arrow <path> tags that lack a fill.
+
+    Belt-and-suspenders against the SVG default-fill black-blob bug. Only
+    touches paths that have marker-end or stroke-dasharray (always lines,
+    never filled shapes), so we never break a legitimately-filled glyph.
+    """
+
+    def _patch(m: re.Match[str]) -> str:
+        tag = m.group(0)
+        if "marker-end" not in tag and "stroke-dasharray" not in tag:
+            return tag
+        # Insert fill="none" just before the closing '>' or '/>', preserving
+        # whichever form the tag uses.
+        if tag.endswith("/>"):
+            return tag[:-2] + ' fill="none"/>'
+        return tag[:-1] + ' fill="none">'
+
+    return _LINE_PATH_RX.sub(_patch, html)
+
+
 def _build_brief(state: AgentState) -> str:
     plan = state.plan
     assert plan is not None
@@ -107,6 +134,7 @@ def generate_html(state: AgentState) -> dict:
     )
 
     html = _strip_md_fences(reply.content)
+    html = _force_line_paths_fill_none(html)
     # Inject pre-built icon symbols right after <body> so the LLM's
     # <use href="#icon-X"> references resolve.
     icon_defs = get_icon_defs_html()

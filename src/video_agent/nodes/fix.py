@@ -16,7 +16,7 @@ from langchain_google_genai import ChatGoogleGenerativeAI
 from video_agent import config
 from video_agent.costs import assert_within_budget
 from video_agent.icons import get_icon_defs_html
-from video_agent.nodes.html import _strip_md_fences
+from video_agent.nodes.html import _force_line_paths_fill_none, _strip_md_fences
 from video_agent.prompts import HTML_GENERATOR_SYSTEM
 from video_agent.state import AgentState
 
@@ -71,6 +71,7 @@ def fix_html(state: AgentState) -> dict:
         [SystemMessage(content=HTML_GENERATOR_SYSTEM), HumanMessage(content=user_msg)]
     )
     new_html = _strip_md_fences(reply.content)
+    new_html = _force_line_paths_fill_none(new_html)
     icon_defs = get_icon_defs_html()
     if "<body>" in new_html:
         new_html = new_html.replace("<body>", "<body>\n" + icon_defs, 1)

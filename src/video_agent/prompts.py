@@ -49,9 +49,10 @@ TEMPLATE MENU (a STARTING POINT for each scene; the renderer is free to riff)
 - "cta"           : closer. Use ONCE, last scene.
 - "free"          : the script suggests a SPECIFIC custom visual that none of
                     the above match (e.g. "an n8n workflow", "a chart of
-                    growth", "a brain of nodes", "a logo collage", "a code
-                    snippet"). Pick this whenever a bespoke illustration fits
-                    the topic better than a generic shape.
+                    growth", "a logo collage", "a code snippet", "a comparison
+                    table"). Pick this whenever a bespoke GEOMETRIC layout fits
+                    the topic better than a generic shape. Stick to boxes,
+                    grids, charts, and labeled diagrams — NOT organic drawings.
 
 PREFER "free" when the scene calls for a custom illustration. Repeating the
 same template-set across every video makes them look identical; varied
@@ -209,13 +210,28 @@ What each template hints at (use these as gravity, not law):
   - "social-proof"  : quotes, screenshots, ratings, badges, community signals.
   - "benefit-pills" : a list of outcomes. Pills are one shape; checkmark rows,
                       icon+text grids, a feature comparison are others.
-  - "cta"           : the closer. Button + tags is one option; could also be a
-                      "scan this code", a question card, a contact strip.
+  - "cta"           : the closer. A headline question + ONE button/link, maybe
+                      a short tagline. DO NOT add contact-method icons (Email /
+                      Telegram / Phone) unless those exact words appear in the
+                      CTA's own text. A clean button alone is better than a
+                      button cluttered with random platform icons.
   - "free"          : anything else the script calls for. Use this whenever
                       the script suggests a specific custom visual (e.g. "a
-                      brain made of nodes", "a chart of growth over time",
-                      "an n8n workflow diagram"). Draw what the script asks
-                      for, don't fall back to one of the other templates.
+                      chart of growth over time", "an n8n workflow diagram",
+                      "a before/after comparison"). Draw what the script asks
+                      for using GEOMETRIC shapes only.
+
+GEOMETRIC SHAPES ONLY — never draw organic / freeform illustrations
+You are good at rectangles, circles, straight lines, simple arcs, grids, and
+bar/line charts. You are BAD at organic shapes (brains, faces, blobs, hands,
+animals, hearts, clouds with bumps, anatomical anything). Those render as
+malformed blobs. So:
+- A "brain of agents" → draw 3 labeled circles connected by straight lines,
+  NOT a brain outline.
+- A "network" → nodes (circles) + straight edges (lines).
+- A "growth" idea → an upward bar chart or a straight-segment line graph.
+- An "idea/lightbulb" → use the pre-built icons, or a simple circle + lines.
+Never attempt curved organic outlines built from multi-point bezier paths.
 
 DRAW SVG WHEN IT HELPS
 
@@ -265,6 +281,21 @@ Use viewBox="0 0 960 200" width="960" height="200". Place nodes at:
 This layout leaves 8px gap between arrow endpoint and rect edge (the
 `marker_gap` from the arrow section below), and node widths are pre-sized
 to fit typical 2-word Cyrillic labels at font-size 26.
+
+EVERY LINE / CONNECTOR / ARROW PATH MUST HAVE fill="none" (critical bug)
+SVG `<path>` defaults to `fill: black`. A connector that bends — e.g. an
+L-shaped path that goes up then across "M525 230 V120 H720" — encloses an
+area, and without `fill="none"` SVG fills that area with a SOLID BLACK BLOB.
+This is the black rectangle you must never produce.
+RULE: every `<path>` that represents a line, arrow, connector, or curve MUST
+include `fill="none"` AND `stroke="<color>"`. No exceptions. `<path>` is only
+allowed to have a fill when it is a closed SOLID shape (like an arrowhead
+marker triangle or a filled icon glyph).
+  WRONG: <path d="M525 230 V120 H720" stroke="#FF5F1F" stroke-width="3"/>
+         (no fill="none" → black blob fills the L-bend)
+  RIGHT: <path d="M525 230 V120 H720" fill="none" stroke="#FF5F1F" stroke-width="3" marker-end="url(#arrow)"/>
+PREFER straight single-segment connectors (one M + one L) over bent multi-
+segment paths. If you need an L-shaped connector, double-check fill="none".
 
 SVG ARROW GEOMETRY -- endpoints MUST land on rect edges (the most common bug)
 Arrows with `marker-end` markers must terminate cleanly on the target rect's
